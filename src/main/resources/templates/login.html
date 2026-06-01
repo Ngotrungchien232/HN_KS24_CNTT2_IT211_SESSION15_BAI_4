@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dang nhap - EduLibrary Corp</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f0f2f5; }
+        .box { background: white; padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); width: 320px; }
+        h2 { text-align: center; color: #333; margin-bottom: 24px; }
+        input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #1a73e8; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #1558b0; }
+        .error { color: red; text-align: center; margin-bottom: 12px; }
+        .success { color: green; text-align: center; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>EduLibrary Corp</h2>
+
+    <p th:if="${param.error}" class="error">Ten dang nhap hoac mat khau sai!</p>
+    <p th:if="${param.logout}" class="success">Ban da dang xuat thanh cong.</p>
+
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Ten dang nhap" required />
+        <input type="password" name="password" placeholder="Mat khau" required />
+        <button type="submit">Dang nhap</button>
+    </form>
+</div>
+</body>
+</html>
